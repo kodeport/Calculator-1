@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Loan Calculator</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="calculator-container">
+      <div class="calculator-card">
+        <h1>Loan Calculator</h1>
+
+        <form id="loan-form" style="display: block">
+          <div class="input-group">
+            <label for="currency-selector">Currency:</label>
+            <div
+              id="currency-selector"
+              class="currency-selector-container"
+            ></div>
+          </div>
+          <div class="input-group">
+            <label for="amount">Loan Amount:</label>
+            <div class="input-3d custom-input">
+              <input
+                type="number"
+                id="amount"
+                class="form-control"
+                placeholder="e.g., 50000"
+                min="300"
+                max="500000"
+                value="5000"
+              />
+              <div class="custom-control-buttons">
+                <button
+                  type="button"
+                  class="control-btn increase"
+                  data-target="amount"
+                >
+                  <i class="fas fa-plus"></i>
+                </button>
+                <button
+                  type="button"
+                  class="control-btn decrease"
+                  data-target="amount"
+                >
+                  <i class="fas fa-minus"></i>
+                </button>
+              </div>
+            </div>
+            <p class="limit-text">Range: 300 - 500,000</p>
+          </div>
+          <div class="input-group">
+            <label for="interest">Interest Rate (%):</label>
+            <div class="input-3d custom-input">
+              <input
+                type="number"
+                id="interest"
+                class="form-control"
+                placeholder="e.g., 15"
+                step="0.1"
+                min="8"
+                max="30"
+                value="8"
+              />
+              <div class="custom-control-buttons">
+                <button
+                  type="button"
+                  class="control-btn increase"
+                  data-target="interest"
+                >
+                  <i class="fas fa-plus"></i>
+                </button>
+                <button
+                  type="button"
+                  class="control-btn decrease"
+                  data-target="interest"
+                >
+                  <i class="fas fa-minus"></i>
+                </button>
+              </div>
+            </div>
+            <p class="limit-text">Range: 8 - 30</p>
+          </div>
+          <div class="input-group">
+            <label for="months">Loan Term (in months):</label>
+            <div class="input-3d custom-input">
+              <input
+                type="number"
+                id="months"
+                class="form-control"
+                placeholder="e.g., 24"
+                min="3"
+                max="59"
+                value="6"
+              />
+              <div class="custom-control-buttons">
+                <button
+                  type="button"
+                  class="control-btn increase"
+                  data-target="months"
+                >
+                  <i class="fas fa-plus"></i>
+                </button>
+                <button
+                  type="button"
+                  class="control-btn decrease"
+                  data-target="months"
+                >
+                  <i class="fas fa-minus"></i>
+                </button>
+              </div>
+            </div>
+            <p class="limit-text">Range: 3 - 59</p>
+          </div>
+          <button type="submit" class="calculate-btn-3d">
+            Calculate
+            <i class="fas fa-calculator"></i>
+          </button>
+        </form>
+
+        <div id="loading" class="loading-spinner" style="display: none">
+          <div class="spinner"></div>
+          <p>Calculating...</p>
+        </div>
+
+        <div id="results" class="results-container" style="display: none">
+          <div class="results-card">
+            <h3>Calculation Results</h3>
+            <div class="result-group">
+              <p>Monthly Payment:</p>
+              <span id="monthly-payment" class="result-value"></span>
+            </div>
+            <div class="result-group">
+              <p>Total Payment:</p>
+              <span id="total-payment" class="result-value"></span>
+            </div>
+          </div>
+          <button
+            id="new-loan-btn"
+            class="calculate-btn-3d"
+            style="margin-top: 20px"
+          >
+            Calculate New Loan
+            <i class="fas fa-redo-alt"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="error-message" class="error-message"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

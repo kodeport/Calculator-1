@@ -1,0 +1,312 @@
+:root {
+  --background-color: #1a1a1a;
+  --card-background: #2c2c2c;
+  --text-color: #e0e0e0;
+  --primary-color: #00bfff;
+  --accent-color: #ff5722;
+  --border-color: #444444;
+  --shadow-color: rgba(0, 0, 0, 0.4);
+  --error-color: #dc3545;
+  --button-hover: #008cd4;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh; /* Changed from min-height to height for perfect fit */
+  padding: 20px;
+  overflow: hidden; /* This is the key to removing the scrollbar */
+}
+
+/* Calculator Card */
+.calculator-container {
+  width: 100%;
+  max-width: 500px;
+  max-height: 100%; /* Add this to ensure the container itself doesn't overflow */
+  overflow-y: auto; /* Allow internal scrolling if the content is too tall on small screens */
+  padding-right: 15px; /* Add some padding to compensate for potential scrollbar */
+}
+
+.calculator-card {
+  background-color: var(--card-background);
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px var(--shadow-color);
+  border: 1px solid var(--border-color);
+}
+
+.calculator-card h1 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: var(--primary-color);
+  font-size: 2.2rem;
+}
+
+/* Input Group and 3D effect */
+.input-group {
+  margin-bottom: 20px;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.input-3d {
+  position: relative;
+  perspective: 1000px;
+  display: flex;
+}
+
+/* Hide standard number input arrows */
+.form-control::-webkit-outer-spin-button,
+.form-control::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.form-control[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.form-control {
+  flex-grow: 1;
+  padding: 12px 15px;
+  font-size: 1rem;
+  background-color: #383838;
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  outline: none;
+  transition: all 0.2s ease;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  transform: translateZ(0);
+}
+
+.form-control:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 10px rgba(0, 191, 255, 0.5), 0 5px 15px rgba(0, 0, 0, 0.3);
+  transform: translateZ(20px);
+}
+
+/* CSS for invalid input */
+.form-control.invalid {
+  border-color: var(--error-color);
+  box-shadow: 0 0 10px rgba(220, 53, 69, 0.5), 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Custom Input Controls - Improved design */
+.custom-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.custom-input .form-control {
+  padding-right: 65px;
+}
+
+.custom-control-buttons {
+  position: absolute;
+  top: 50%;
+  right: 5px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.control-btn {
+  width: 28px;
+  height: 28px;
+  background-color: #383838;
+  color: var(--primary-color);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 0.9rem;
+  transition: all 0.1s ease;
+}
+
+.control-btn:hover {
+  background-color: var(--border-color);
+}
+
+.control-btn:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Limit text below the input */
+.limit-text {
+  font-size: 0.85rem;
+  color: var(--secondary-color);
+  margin-top: 5px;
+  text-align: right;
+}
+
+/* Custom Currency Selector */
+.currency-selector-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px;
+  background-color: #222222;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+
+.currency-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.currency-option i {
+  font-size: 1.2rem;
+  color: var(--primary-color);
+}
+
+.currency-option.selected {
+  border-color: var(--primary-color);
+  background-color: #383838;
+  color: #fff;
+}
+
+.currency-option:hover {
+  background-color: #383838;
+}
+
+/* Calculate Button with 3D effect */
+.calculate-btn-3d {
+  width: 100%;
+  padding: 15px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #fff;
+  background-color: var(--accent-color);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #d84315;
+  transition: all 0.1s ease;
+  transform: translateY(0);
+  margin-top: 10px;
+}
+
+.calculate-btn-3d:hover {
+  background-color: #e64a19;
+}
+
+.calculate-btn-3d:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #d84315;
+}
+
+/* Results Display */
+.results-container {
+  margin-top: 30px;
+}
+
+.results-card {
+  background-color: #222222;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.results-card h3 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: var(--primary-color);
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 15px;
+}
+
+.result-group {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.result-group p {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--secondary-color);
+}
+
+.result-value {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+/* Error Message */
+.error-message {
+  color: #dc3545;
+  background-color: #331d22;
+  border: 1px solid #721c24;
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
+  margin-top: 20px;
+  display: none;
+}
+
+/* Loading Spinner */
+.loading-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 30px;
+  color: var(--primary-color);
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid var(--border-color);
+  border-top-color: var(--primary-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 15px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive styles */
+@media (max-width: 576px) {
+  .currency-option {
+    padding: 8px 12px;
+    font-size: 0.9rem;
+  }
+  .currency-option i {
+    font-size: 1rem;
+  }
+  .calculator-card {
+    padding: 20px;
+  }
+}
